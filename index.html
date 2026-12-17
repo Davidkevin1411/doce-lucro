@@ -535,6 +535,8 @@ SH.cfg=()=>({t:'Ajustes',b:`
   <button class="btn alt full" data-a="copyBk">Copiar backup</button>
   <label class="f">Restaurar: cole aqui um backup<textarea class="in" id="imp" placeholder='{"app":"docelucro",...}'></textarea></label>
   <button class="btn ghost full" data-a="imp">Restaurar backup</button>
+  <h3 class="sub">Suporte</h3>
+  <p>E-mail <a href="mailto:lucrodoce50@gmail.com">lucrodoce50@gmail.com</a> · WhatsApp <a href="https://wa.me/5585989630101" target="_blank" rel="noopener">(85) 98963-0101</a></p>
   <h3 class="sub">Recomeçar</h3>
   <button class="btn ghost full" data-a="wipe" style="color:var(--cherry)">Apagar todos os dados</button>`,f:''});
 
@@ -746,7 +748,8 @@ function gateShow(msg){const g=$('#gate');g.hidden=false;document.body.style.ove
   <p id="g-msg" class="note ${msg?'bad':''}">${msg?esc(msg):'Seu acesso vale para até 2 aparelhos.'}</p>
   <button class="btn full" data-a="ativar">Ativar</button>
   ${inst?'<button class="btn ghost full" data-a="ativarSafari">Ativar aqui mesmo assim</button>':''}
-  <p class="mute">Comprou agora por boleto ou Pix? A liberação acontece quando o pagamento é aprovado, normalmente em poucos minutos.</p></div>`}
+  <p class="mute">Comprou agora por boleto ou Pix? A liberação acontece quando o pagamento é aprovado, normalmente em poucos minutos.</p>
+  <p class="mute">Precisa de ajuda? E-mail <a href="mailto:lucrodoce50@gmail.com">lucrodoce50@gmail.com</a> ou WhatsApp <a href="https://wa.me/5585989630101" target="_blank" rel="noopener">(85) 98963-0101</a>.</p></div>`}
 function gateHide(){$('#gate').hidden=true;document.body.style.overflow=''}
 async function ativar(){const email=String(val('g-email')).trim().toLowerCase();const m=$('#g-msg');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.className='note bad';m.textContent='Digite um e-mail válido.';return}
