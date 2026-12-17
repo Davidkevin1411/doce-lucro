@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Doce Lucro · Painel do vendedor</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf5eb,#1b0d12);--ink:light-dark(#3a1220,#fbecef);--c:light-dark(#c72c51,#ff7398);--line:light-dark(#f1d7dd,#45222d);--card:light-dark(#fff,#25121a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:20px}
+main{max-width:640px;margin:auto}h1{color:var(--c);font-size:28px;margin:0 0 4px}
+label{display:block;font-weight:700;font-size:14px;margin-top:12px}input{display:block;width:100%;min-height:46px;margin-top:4px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:16px;background:var(--card);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{min-height:44px;border:0;border-radius:12px;padding:0 16px;font-weight:800;background:var(--c);color:#fff;font-size:15px;cursor:pointer}button.alt{background:var(--line);color:var(--ink)}
+#out{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;white-space:pre-wrap;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+</style></head><body><main>
+<h1>Painel do vendedor</h1><p>Libere, bloqueie ou zere os aparelhos de uma cliente do Doce Lucro.</p>
+<label>Senha do painel<input id="senha" type="password" autocomplete="current-password"></label>
+<label>E-mail da cliente<input id="email" type="email" inputmode="email" placeholder="cliente@exemplo.com"></label>
+<div class="row"><button data-a="ver">Consultar</button><button data-a="liberar">Liberar acesso</button><button data-a="zerar" class="alt">Zerar aparelhos</button><button data-a="bloquear" class="alt">Bloquear</button><button data-a="listar" class="alt">Ver todas</button></div>
+<div id="out">Os resultados aparecem aqui.</div>
+</main>
+<script>
+{
+const URL_='https://doce-lucro-licenca.david-kevin1411.workers.dev/admin';
+const out=document.getElementById('out');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={ativo:'ativo',cancelado:'bloqueado'};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const acao=b.dataset.a;
+  out.textContent='Aguarde…';
+  try{const r=await fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:document.getElementById('senha').value,email:document.getElementById('email').value,acao})});const d=await r.json();
+    if(d.erro){out.textContent=d.erro;return}
+    if(acao==='listar'){out.innerHTML=`<b>${d.total} cliente(s)</b><table><tr><th>E-mail</th><th>Status</th><th>Plataforma</th><th>Aparelhos</th></tr>${(d.itens||[]).map(i=>`<tr><td>${esc(i.email)}</td><td>${esc(ST[i.st]||i.st)}</td><td>${esc(i.plat)}</td><td>${esc(i.aparelhos)}</td></tr>`).join('')}</table>`;return}
+    out.textContent=`${d.email}\nStatus: ${ST[d.st]||d.st}\nPlataforma: ${d.plat||'-'}\nAparelhos ativos: ${d.aparelhos} de 2`;
+  }catch(err){out.textContent='Sem conexão com o servidor de licenças.'}});
+}
+</script></body></html>
