@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doce Lucro: descubra quanto cobrar no seu bolo</title>
+<meta name="description" content="App de precificação para confeiteiras. Coloque o que você pagou nos ingredientes e o Doce Lucro calcula o custo do bolo, o valor das suas horas e o preço certo. R$ 47, pagamento único.">
+<meta name="theme-color" content="#c72c51">
+<meta property="og:title" content="Doce Lucro: quanto cobrar no seu bolo?">
+<meta property="og:description" content="Você cobra R$ 50 e ganha R$ 4 por hora? O Doce Lucro calcula o preço certo do seu bolo em minutos.">
+<meta property="og:image" content="https://davidkevin1411.github.io/doce-lucro/vendas/og.jpg">
+<meta property="og:url" content="https://davidkevin1411.github.io/doce-lucro/vendas.html">
+<meta property="og:type" content="website">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf5eb;--ink:#3a1220;--mute:#7a4f5a;--cherry:#c72c51;--wine:#8f1d3b;--pink:#f8bccb;--pink2:#fde8ee;--kraft2:#f7e4cd;--line:#f1d7dd;--ok:#17784a;--gold:#ffc845}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.12;margin:0}
+h2{font-size:clamp(28px,6vw,38px)}
+p{margin:0}
+a{color:var(--cherry)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 26px;border-radius:99px;background:var(--cherry);color:#fff;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 8px 22px rgba(199,44,81,.32)}
+.btn:hover{background:var(--wine)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.small{font-size:14px;color:var(--mute);font-weight:700}
+/* topo */
+.hero{background:var(--wine);color:#fff;padding:22px 0 0;position:relative}
+.brand{display:flex;align-items:center;gap:10px;font:700 30px/1 "Dancing Script",cursive}
+.brand img{width:40px;height:40px;border-radius:10px}
+.hero-grid{display:grid;gap:28px;padding:30px 0 44px;align-items:center}
+.hero h1{font-size:clamp(34px,8vw,54px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lead{margin-top:16px;font-size:19px;color:#ffe3ea;max-width:34ch}
+.hero .cta{margin-top:26px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.hero .cta .btn{background:#fff;color:var(--cherry);box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.hero .cta .btn:hover{background:var(--pink2)}
+.hero .cta .small{color:#ffd1dc}
+.drip{display:block;width:100%;height:26px;color:var(--wine)}
+.phone{width:min(280px,72vw);aspect-ratio:9/19;border-radius:38px;background:#181416;padding:10px;box-shadow:0 22px 48px rgba(0,0,0,.35);margin:0 auto}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:29px;display:block}
+/* seções */
+section{padding:56px 0}
+.kicker{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--cherry);margin-bottom:10px}
+.story{display:grid;gap:26px;align-items:center}
+.story .bia{width:150px;height:150px;border-radius:50%;border:6px solid #fff;box-shadow:0 0 0 4px var(--cherry);object-fit:cover}
+.story p+p{margin-top:12px}
+.conta{background:#fff;border:2px solid var(--line);border-radius:24px;padding:22px 24px;margin-top:22px}
+.conta .l{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-weight:700}
+.conta .l:last-child{border:0}
+.conta .l span:last-child{white-space:nowrap}
+.conta .big{font:800 34px/1.1 "Playfair Display",serif;color:var(--cherry);margin-top:10px}
+.passos{display:grid;gap:34px;margin-top:30px}
+.passo{display:grid;gap:18px;align-items:center}
+.passo .n{display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--cherry);color:#fff;font:800 22px/1 Nunito;align-items:center;justify-content:center;margin-bottom:10px}
+.passo h3{font-size:24px;margin-bottom:8px}
+.passo .phone{width:min(240px,64vw)}
+.inclui{background:var(--kraft2)}
+.lista{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.lista li{background:#fff;border-radius:18px;padding:16px 18px 16px 58px;position:relative;font-weight:600}
+.lista li b{display:block;font-weight:800}
+.lista li svg{position:absolute;left:18px;top:18px;width:26px;height:26px;color:var(--ok)}
+.preco{text-align:center}
+.caixa{background:#fff;border:3px solid var(--cherry);border-radius:30px;padding:30px 24px;max-width:460px;margin:26px auto 0}
+.caixa .de{font-weight:800;color:var(--mute)}
+.caixa .valor{font:800 64px/1 "Playfair Display",serif;color:var(--cherry);margin:8px 0 4px}
+.caixa .valor small{font-size:26px}
+.caixa ul{list-style:none;padding:0;margin:18px 0 22px;text-align:left;display:grid;gap:8px;font-weight:700}
+.caixa ul li::before{content:"✓";color:var(--ok);font-weight:900;margin-right:10px}
+.caixa .btn{width:100%}
+.garantia{display:flex;gap:14px;align-items:center;max-width:460px;margin:20px auto 0;text-align:left;font-weight:600;color:var(--mute)}
+.garantia svg{flex:none;width:44px;height:44px;color:var(--cherry)}
+.faq details{background:#fff;border-radius:18px;margin-top:12px;padding:0 20px;border:2px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:800;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--cherry)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 18px;color:var(--mute);font-weight:600}
+footer{background:var(--wine);color:#ffe3ea;text-align:center;padding:36px 20px;font-size:15px}
+footer a{color:#fff}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(253,245,235,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.barra .p{font-weight:800;line-height:1.2}
+.barra .p span{display:block;font-size:13px;color:var(--mute);font-weight:700}
+.barra .btn{min-height:50px;padding:10px 22px;font-size:17px}
+@media (min-width:820px){
+  body{padding-bottom:0}
+  .barra{display:none}
+  .hero-grid{grid-template-columns:1.2fr .8fr;padding:40px 0 60px}
+  .story{grid-template-columns:auto 1fr;gap:40px}
+  .passo{grid-template-columns:1fr auto;gap:40px}
+  .passo:nth-child(even) .txt{order:2}
+  .lista{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="icons/icon-192.png" alt="">Doce Lucro</div>
+    <div class="hero-grid">
+      <div>
+        <h1>Você cobra R$ 50 no bolo e ganha <em>R$ 4 por hora?</em></h1>
+        <p class="lead">O Doce Lucro calcula o preço certo do seu bolo em minutos: ingredientes, gás, embalagem e o valor das suas horas.</p>
+        <div class="cta">
+          <a class="btn" href="https://pay.kiwify.com.br/ONgxq0Z">Quero o Doce Lucro por R$ 47</a>
+          <span class="small">Pagamento único · sem mensalidade · funciona no celular</span>
+        </div>
+      </div>
+      <div class="phone"><img src="vendas/tela-preco.jpg" alt="Tela do Doce Lucro mostrando o preço sugerido de R$ 120,00 para um bolo de 15 cm, com R$ 42 de custo e R$ 78 de lucro"></div>
+    </div>
+  </div>
+  <svg class="drip" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0h400v8c-12 0-12 14-24 14S364 8 352 8s-12 18-26 18-12-18-26-18-12 10-24 10-12-10-24-10-12 16-26 16-12-16-26-16-12 8-24 8-12-8-24-8-12 18-26 18S138 8 126 8s-12 12-24 12S90 8 78 8 66 24 52 24 40 8 26 8 12 16 0 16z"/></svg>
+</header>
+
+<main>
+<section>
+  <div class="wrap story">
+    <img class="bia" src="vendas/bia.jpg" alt="Bia, confeiteira da novelinha Doce Recomeço">
+    <div>
+      <p class="kicker">A história da Bia</p>
+      <h2>O bolo vendia. O dinheiro não sobrava.</h2>
+      <p style="margin-top:14px">A Bia cobrava R$ 50 num bolo de 15 cm porque era o que todo mundo cobrava. Depois de passar a tarde no fogão, fez as contas:</p>
+      <div class="conta" role="group" aria-label="A conta da Bia">
+        <div class="l"><span>Ela cobrava</span><span>R$ 50,00</span></div>
+        <div class="l"><span>Ingredientes, gás e caixa</span><span>− R$ 42,00</span></div>
+        <div class="l"><span>Sobrou, por 2 horas de trabalho</span><span>R$ 8,00</span></div>
+        <p class="big">R$ 4 por hora</p>
+      </div>
+      <p style="margin-top:16px">Com o Doce Lucro ela descobriu que esse bolo custa R$ 72 para fazer (contando as horas dela) e que o preço justo é <b>R$ 120</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Como funciona</p>
+    <h2>Três passos e o preço aparece</h2>
+    <div class="passos">
+      <div class="passo">
+        <div class="txt">
+          <span class="n">1</span>
+          <h3>Cadastre o que você comprou</h3>
+          <p>Coloque o preço que você pagou no pacote: farinha, ovos, leite condensado, caixa, base. O app calcula o custo de cada grama sozinho.</p>
+        </div>
+        <div class="phone"><img src="vendas/tela-ingredientes.jpg" alt="Lista de ingredientes cadastrados com o custo de cada um" loading="lazy"></div>
+      </div>
+      <div class="passo">
+        <div class="txt">
+          <span class="n">2</span>
+          <h3>Monte a receita</h3>
+          <p>Diga quanto usa de cada ingrediente, o gás e quanto tempo leva. O Doce Lucro mostra o custo real do bolo, com o seu trabalho incluído.</p>
+        </div>
+        <div class="phone"><img src="vendas/tela-custo.jpg" alt="Custo do bolo: material e gás R$ 42, trabalho R$ 30, custo total R$ 72" loading="lazy"></div>
+      </div>
+      <div class="passo">
+        <div class="txt">
+          <span class="n">3</span>
+          <h3>Escolha o lucro e pronto</h3>
+          <p>Escolha a margem e veja o preço sugerido, separado em dois envelopes: o que volta para repor material e o que é lucro de verdade.</p>
+        </div>
+        <div class="phone"><img src="vendas/tela-preco.jpg" alt="Preço sugerido de R$ 120 com envelope de custo e envelope de lucro" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="inclui">
+  <div class="wrap">
+    <p class="kicker">O que vem no app</p>
+    <h2>Tudo da sua confeitaria num lugar só</h2>
+    <ul class="lista">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>Preço certo de cada bolo</b>Custo, horas de trabalho, margem e preço sugerido.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>Receitas e ingredientes</b>Cadastre uma vez e reaproveite em todos os produtos.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>Agenda de encomendas</b>Saiba o que entregar e quando.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>Vendas e clientes</b>Registre cada venda e acompanhe quanto entrou no mês.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>Compras pelo cupom fiscal</b>Leia o QR code do cupom do mercado e o app lança os itens. Depois compare com o que as vendas separaram para repor material.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>Apostila passo a passo</b>Um guia em PDF para começar a usar no mesmo dia.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="preco" id="comprar">
+  <div class="wrap">
+    <p class="kicker">Acesso completo</p>
+    <h2>Um bolo bem precificado já paga o app</h2>
+    <div class="caixa">
+      <p class="de">Pagamento único</p>
+      <p class="valor"><small>R$</small> 47</p>
+      <p class="small">sem mensalidade</p>
+      <ul>
+        <li>App Doce Lucro no celular</li>
+        <li>Funciona em iPhone e Android</li>
+        <li>Vale para até 2 aparelhos</li>
+        <li>Apostila em PDF</li>
+        <li>Suporte por e-mail</li>
+      </ul>
+      <a class="btn" href="https://pay.kiwify.com.br/ONgxq0Z">Quero o Doce Lucro</a>
+      <p class="small" style="margin-top:12px">Pix, cartão ou boleto · pagamento seguro pela Kiwify</p>
+    </div>
+    <div class="garantia">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      <p><b style="color:var(--ink)">Garantia de 7 dias.</b> Se não gostar, peça o reembolso pela Kiwify dentro de 7 dias e você recebe o valor de volta.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" style="padding-top:0">
+  <div class="wrap" style="max-width:720px">
+    <p class="kicker">Dúvidas</p>
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Como eu recebo o app?</summary><p>Logo depois do pagamento aprovado, você recebe pela Kiwify o acesso à área de membros, com o link do app e a apostila. No app, é só ativar com o e-mail que você usou na compra.</p></details>
+    <details><summary>Preciso baixar na loja de aplicativos?</summary><p>Não. O Doce Lucro abre pelo navegador e você pode instalar na tela inicial do celular, com ícone próprio, como um aplicativo.</p></details>
+    <details><summary>Funciona no iPhone e no Android?</summary><p>Sim, nos dois. Cada compra vale para até 2 aparelhos.</p></details>
+    <details><summary>Tem mensalidade?</summary><p>Não. Você paga R$ 47 uma vez só.</p></details>
+    <details><summary>Paguei com Pix ou boleto. Quando libera?</summary><p>A liberação acontece quando o pagamento é aprovado. No Pix costuma ser em poucos minutos; no boleto, pode levar até 3 dias úteis.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. É só pedir o reembolso pela Kiwify dentro desse prazo.</p></details>
+    <details><summary>Como falo com o suporte?</summary><p>Pelo e-mail <a href="mailto:lucrodoce50@gmail.com">lucrodoce50@gmail.com</a>.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><b>Doce Lucro</b> · precificação para confeitaria</p>
+  <p style="margin-top:6px">Assista à novelinha <i>Doce Recomeço</i> no Instagram <a href="https://www.instagram.com/doce_lucroapp/">@doce_lucroapp</a></p>
+  <p style="margin-top:6px">Suporte: <a href="mailto:lucrodoce50@gmail.com">lucrodoce50@gmail.com</a></p>
+</footer>
+
+<div class="barra">
+  <p class="p">R$ 47 <span>pagamento único</span></p>
+  <a class="btn" href="https://pay.kiwify.com.br/ONgxq0Z">Quero o Doce Lucro</a>
+</div>
+</body>
+</html>
